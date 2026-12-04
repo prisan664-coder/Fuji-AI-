@@ -24,8 +24,11 @@
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
 
-    <!-- ★ เพิ่มบรรทัดนี้ -->
     <link rel="stylesheet" href="index-style.css">
+
+    <!-- ★ Media Embed Library (ใช้แปลงลิงก์ → รูป/วิดีโอ) -->
+    <script src="media-embed.js"></script>
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -42,6 +45,20 @@
             }
         }
     </script>
+
+    <style>
+        /* ★ Media bubble ภายในแชท */
+        .media-bubble-wrapper .media-youtube,
+        .media-bubble-wrapper .media-tiktok,
+        .media-bubble-wrapper .media-facebook,
+        .media-bubble-wrapper .media-instagram,
+        .media-bubble-wrapper .media-image,
+        .media-bubble-wrapper .media-video,
+        .media-bubble-wrapper .media-gdrive {
+            max-width: 100% !important;
+            margin: 0 !important;
+        }
+    </style>
 
 </head>
 
@@ -77,7 +94,7 @@
                     </h1>
                     <div class="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs text-slate-400 mt-0.5">
                         <span class="inline-flex items-center text-emerald-400 gap-1 font-medium">
-                            <i class="fa-solid fa-bolt text-[9px] animate-pulse"></i> v6.0
+                            <i class="fa-solid fa-bolt text-[9px] animate-pulse"></i> v6.1
                         </span>
                         <span class="hidden sm:inline">•</span>
                         <span id="admin-status" class="hidden sm:flex text-slate-400 items-center gap-1">
@@ -123,13 +140,13 @@
                         class="absolute -top-1.5 -right-1.5 min-w-[18px] h-4 sm:min-w-[20px] sm:h-5 px-1 bg-amber-500 text-slate-900 text-[9px] sm:text-[10px] font-bold rounded-full flex items-center justify-center shadow-md badge-pulse">0</span>
                 </button>
 
-                <!-- ปุ่มธีม (เก็บไว้ใน header) -->
+                <!-- ปุ่มธีม -->
                 <button onclick="toggleTheme()" id="theme-btn" aria-label="ປ່ຽນທີມ"
                     class="p-2 sm:p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-amber-400 transition border border-slate-700/60 active:scale-95">
                     <i id="theme-icon" class="fa-solid fa-sun text-sm sm:text-base"></i>
                 </button>
 
-                <!-- ปุ่ม Reset (เก็บไว้ใน header) -->
+                <!-- ปุ่ม Reset -->
                 <button onclick="resetSession()" aria-label="ລ້າງແຊັດ"
                     class="p-2 sm:p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-rose-400 transition border border-slate-700/60 active:scale-95">
                     <i class="fa-solid fa-arrows-rotate text-sm sm:text-base"></i>
@@ -145,7 +162,6 @@
 
         <!-- Chat Stream -->
         <div id="chat-box" class="flex-1 overflow-y-auto p-3 sm:p-5 space-y-3 sm:space-y-4">
-            <!-- ★ โลโก้กลางห้องแชท -->
             <img src="img/1.jpeg" alt="Fuji Logo" class="chat-hero-logo">
 
             <div class="flex items-start space-x-2 sm:space-x-3 msg-animate">
@@ -157,7 +173,7 @@
                     class="chat-bubble-ai rounded-2xl rounded-tl-none p-3 sm:p-4 max-w-[88%] text-slate-200 text-xs sm:text-sm leading-relaxed">
                     <div class="flex items-center justify-between mb-1.5 pb-1 border-b border-slate-700/50">
                         <span class="font-bold text-cyan-400 flex items-center gap-1.5 text-[10px] sm:text-xs">
-                            <i class="fa-solid fa-microchip text-xs"></i> Fuji Smart AI v6.0
+                            <i class="fa-solid fa-microchip text-xs"></i> Fuji Smart AI v6.1
                         </span>
                         <span
                             class="text-[9px] sm:text-[10px] bg-cyan-950/80 text-cyan-300 border border-cyan-800 px-1.5 sm:px-2 py-0.5 rounded-md font-mono">Ready</span>
@@ -171,43 +187,43 @@
                     <span class="text-[10px] text-slate-500 block text-right mt-1" id="welcome-time"></span>
                 </div>
             </div>
-    </div>
+        </div>
 
-    <!-- Scroll to Bottom -->
-    <button id="scroll-bottom-btn" onclick="scrollToBottom(true)" aria-label="ໄປລຸ່ມສຸດ"
-        class="hidden-btn absolute bottom-28 right-4 sm:right-6 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-cyan-500 hover:bg-cyan-400 text-white shadow-lg shadow-cyan-500/40 z-10 flex items-center justify-center">
-        <i class="fa-solid fa-arrow-down text-sm"></i>
-    </button>
+        <!-- Scroll to Bottom -->
+        <button id="scroll-bottom-btn" onclick="scrollToBottom(true)" aria-label="ໄປລຸ່ມສຸດ"
+            class="hidden-btn absolute bottom-28 right-4 sm:right-6 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-cyan-500 hover:bg-cyan-400 text-white shadow-lg shadow-cyan-500/40 z-10 flex items-center justify-center">
+            <i class="fa-solid fa-arrow-down text-sm"></i>
+        </button>
 
-    <!-- Input Form -->
-    <div class="p-2 sm:p-4 glass-header shrink-0">
-        <form id="chat-form" onsubmit="handleUserInputSubmit(event)" class="flex items-center gap-1.5 sm:gap-2">
-            <button type="button" onclick="toggleVoiceInput()" id="voice-btn" aria-label="ພູດ"
-                class="p-2.5 sm:p-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-pink-400 transition border border-slate-700/60 active:scale-95 shrink-0">
-                <i class="fa-solid fa-microphone text-sm"></i>
-            </button>
-            <button type="button" onclick="openPhotoSheet()" aria-label="ສົ່ງຮູບ"
-                class="p-2.5 sm:p-3 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 hover:from-emerald-500/30 hover:to-teal-500/30 text-emerald-400 border border-emerald-500/40 transition active:scale-95 shrink-0">
-                <i class="fa-solid fa-camera text-sm"></i>
-            </button>
+        <!-- Input Form -->
+        <div class="p-2 sm:p-4 glass-header shrink-0">
+            <form id="chat-form" onsubmit="handleUserInputSubmit(event)" class="flex items-center gap-1.5 sm:gap-2">
+                <button type="button" onclick="toggleVoiceInput()" id="voice-btn" aria-label="ພູດ"
+                    class="p-2.5 sm:p-3 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-pink-400 transition border border-slate-700/60 active:scale-95 shrink-0">
+                    <i class="fa-solid fa-microphone text-sm"></i>
+                </button>
+                <button type="button" onclick="openPhotoSheet()" aria-label="ສົ່ງຮູບ"
+                    class="p-2.5 sm:p-3 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-500/20 hover:from-emerald-500/30 hover:to-teal-500/30 text-emerald-400 border border-emerald-500/40 transition active:scale-95 shrink-0">
+                    <i class="fa-solid fa-camera text-sm"></i>
+                </button>
 
-            <div class="relative flex-1">
-                <input type="text" id="user-input" placeholder="ພິມຄຳຖາມ ຫຼື ຂໍ້ຄວາມ..." autocomplete="off"
-                    maxlength="500" enterkeyhint="send"
-                    class="w-full bg-slate-950/90 text-slate-100 placeholder-slate-500 text-xs sm:text-sm rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 pr-12 sm:pr-14 border border-slate-700/80 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition shadow-inner">
-                <span id="char-count"
-                    class="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 text-[9px] sm:text-[10px] text-slate-500 pointer-events-none">0/500</span>
-                <span id="feedback-badge"
-                    class="hidden absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 text-[9px] sm:text-[10px] bg-pink-500/20 text-pink-300 border border-pink-500/40 px-2 py-1 rounded-md font-medium flex items-center gap-1">
-                    <i class="fa-solid fa-pen-to-square"></i> <span class="hidden sm:inline">ໂໝດສົ່ງຄຳຄິດເຫັນ</span>
-                </span>
-            </div>
-            <button type="submit" id="send-btn"
-                class="bg-gradient-to-r from-cyan-500 via-indigo-600 to-pink-500 hover:from-cyan-400 hover:to-pink-400 text-white p-2.5 sm:p-3 rounded-xl transition-all shadow-lg shadow-cyan-500/25 flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 shrink-0 active:scale-95 group">
-                <i class="fa-solid fa-paper-plane group-hover:translate-x-0.5 transition-transform text-sm"></i>
-            </button>
-        </form>
-    </div>
+                <div class="relative flex-1">
+                    <input type="text" id="user-input" placeholder="ພິມຄຳຖາມ ຫຼື ຂໍ້ຄວາມ..." autocomplete="off"
+                        maxlength="500" enterkeyhint="send"
+                        class="w-full bg-slate-950/90 text-slate-100 placeholder-slate-500 text-xs sm:text-sm rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 pr-12 sm:pr-14 border border-slate-700/80 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition shadow-inner">
+                    <span id="char-count"
+                        class="absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 text-[9px] sm:text-[10px] text-slate-500 pointer-events-none">0/500</span>
+                    <span id="feedback-badge"
+                        class="hidden absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 text-[9px] sm:text-[10px] bg-pink-500/20 text-pink-300 border border-pink-500/40 px-2 py-1 rounded-md font-medium flex items-center gap-1">
+                        <i class="fa-solid fa-pen-to-square"></i> <span class="hidden sm:inline">ໂໝດສົ່ງຄຳຄິດເຫັນ</span>
+                    </span>
+                </div>
+                <button type="submit" id="send-btn"
+                    class="bg-gradient-to-r from-cyan-500 via-indigo-600 to-pink-500 hover:from-cyan-400 hover:to-pink-400 text-white p-2.5 sm:p-3 rounded-xl transition-all shadow-lg shadow-cyan-500/25 flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 shrink-0 active:scale-95 group">
+                    <i class="fa-solid fa-paper-plane group-hover:translate-x-0.5 transition-transform text-sm"></i>
+                </button>
+            </form>
+        </div>
     </div>
 
     <!-- Bottom Sheet (FAQ) -->
@@ -404,7 +420,6 @@
         const ENABLE_HAPTIC = true;
         const ENABLE_STREAMING = true;
 
-        // ตรวจอุปกรณ์อ่อน → ปิด particles
         const IS_LOW_END = (navigator.hardwareConcurrency || 4) <= 4;
         const ENABLE_PARTICLES = !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !IS_LOW_END;
 
@@ -449,13 +464,11 @@
         let customerAdminUnread = 0;
         let adminHeartbeatTimer = null;
 
-        // ===== APPLY SETTINGS FROM SETTINGS.HTML =====
+        // ===== APPLY SETTINGS =====
         (function applySettingsFromStorage() {
-            // โหมดขาวดำ
             if (localStorage.getItem('fuji_bw_mode') === '1') {
                 document.body.classList.add('bw-mode');
             }
-            // ธีมมืด/สว่าง
             const savedTheme = localStorage.getItem('theme') || 'dark';
             if (savedTheme === 'light') {
                 document.documentElement.classList.remove('dark');
@@ -464,12 +477,10 @@
                 const metaTheme = document.querySelector('meta[name="theme-color"]');
                 if (metaTheme) metaTheme.content = '#f1f5f9';
             }
-            // ขนาดฟอนต์
             const fontSize = localStorage.getItem('fontSize') || '100';
             document.documentElement.style.fontSize = fontSize + '%';
         })();
 
-        // ฟังการเปลี่ยนแปลงจาก settings.html (tab อื่น)
         window.addEventListener('storage', (e) => {
             if (e.key === 'fuji_bw_mode') {
                 document.body.classList.toggle('bw-mode', e.newValue === '1');
@@ -567,7 +578,7 @@
             }, 2500);
         }
 
-        // ===== PARTICLES (optimized — หยุดตอน tab hidden) =====
+        // ===== PARTICLES =====
         let particleRAF = null;
         if (ENABLE_PARTICLES) {
             const canvas = document.getElementById('particles');
@@ -665,7 +676,13 @@
                 sorted.forEach(m => {
                     if (m.sender === 'admin' && !shownAdminMsgIds.has(m._mid)) {
                         shownAdminMsgIds.add(m._mid);
-                        appendAdminMessage(m.text, m.adminName || 'ແອດມິນ');
+                        // ★ ส่ง meta เพื่อรองรับ media
+                        appendAdminMessage(m.text, m.adminName || 'ແອດມິນ', {
+                            type: m.type,
+                            mediaUrl: m.mediaUrl,
+                            mediaType: m.mediaType,
+                            thumbnail: m.thumbnail,
+                        });
                         playSound('admin'); haptic('success');
                         customerAdminUnread++;
                         updateCustomerUnreadBadge();
@@ -686,9 +703,9 @@
             }
         }
 
-        // ===== UNIFIED APPEND MESSAGE (ลดโค้ดซ้ำ) =====
+        // ===== UNIFIED APPEND MESSAGE =====
         function appendMessage(opts) {
-            const {role, text, html, photo, detail, adminName, timestamp} = opts;
+            const {role, text, html, photo, detail, adminName, timestamp, mediaMeta} = opts;
             const chatBox = document.getElementById('chat-box');
             const div = document.createElement('div');
             const time = timestamp || getCurrentTime();
@@ -705,12 +722,25 @@
                 <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white text-xs font-bold shadow-md shrink-0 mt-1"><i class="fa-solid fa-user"></i></div>`;
             } else if (role === 'admin') {
                 div.className = "flex items-start space-x-2 sm:space-x-3 msg-animate";
+                const meta = mediaMeta || {};
+                let mediaHtml = '';
+                let textHtml = escapeHtml(text || '').replace(/\n/g, '<br>');
+
+                // ★ ถ้า admin ส่ง media → ฝัง embed
+                if (meta.type === 'media' && meta.mediaUrl && window.MediaEmbed) {
+                    mediaHtml = `<div class="media-bubble-wrapper mt-2">${window.MediaEmbed.buildEmbed(meta.mediaUrl, {forceType: meta.mediaType})}</div>`;
+                } else if (text && window.MediaEmbed) {
+                    // ★ ถ้ามี URL ในข้อความ → แปลงเป็น embed อัตโนมัติ
+                    textHtml = window.MediaEmbed.renderTextWithMedia(text);
+                }
+
                 inner = `<div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white text-xs font-bold shadow-md shadow-amber-500/30 shrink-0 mt-1"><i class="fa-solid fa-headset"></i></div>
                 <div class="chat-bubble-admin rounded-2xl rounded-tl-none p-3 sm:p-4 max-w-[88%] text-slate-200 text-xs sm:text-sm leading-relaxed new-message">
                     <div class="text-[10px] text-amber-400 font-bold mb-1 flex items-center gap-1">
                         <i class="fa-solid fa-circle-check"></i> ${escapeHtml(adminName || 'ແອດມິນ')} (ແອດມິນຮ້ານ)
                     </div>
-                    <p class="whitespace-pre-wrap">${escapeHtml(text || '')}</p>
+                    <p class="whitespace-pre-wrap">${textHtml}</p>
+                    ${mediaHtml}
                     <span class="text-[10px] text-slate-500 block text-right mt-1">${time}</span>
                 </div>`;
             } else {
@@ -734,11 +764,38 @@
             if (role === 'admin') announce('ແອດມິນຕອບກັບ');
         }
 
-        // Wrappers (เก็บชื่อเดิมไว้ใช้)
         function appendUserMessage(text) {appendMessage({role: 'user', text});}
         function appendUserMessageWithPhoto(text, thumbDataUrl, detail) {appendMessage({role: 'user', text, photo: thumbDataUrl, detail});}
         function appendAIMessage(htmlContent, plainText = '') {appendMessage({role: 'ai', html: htmlContent}); announce('AI ຕອບກັບແລ້ວ');}
-        function appendAdminMessage(text, adminName) {appendMessage({role: 'admin', text, adminName});}
+        function appendAdminMessage(text, adminName, meta) {appendMessage({role: 'admin', text, adminName, mediaMeta: meta || {}});}
+
+        // ★★★ ฟังก์ชันแสดง media เป็น bubble แยก (สำหรับ AI ตอบ) ★★★
+        function appendMediaBubble(mediaUrl, mediaType) {
+            if (!mediaUrl || !window.MediaEmbed) return;
+
+            const chatBox = document.getElementById('chat-box');
+            const div = document.createElement('div');
+            div.className = "flex items-start space-x-2 sm:space-x-3 msg-animate";
+
+            const embedHtml = window.MediaEmbed.buildEmbed(mediaUrl, {forceType: mediaType});
+
+            div.innerHTML = `
+                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center text-white text-xs font-bold shadow-md shrink-0 mt-1">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div class="chat-bubble-ai rounded-2xl rounded-tl-none p-2 sm:p-2.5 max-w-[88%] text-slate-200 new-message media-bubble-wrapper">
+                    <div class="text-[10px] text-cyan-400 mb-1 flex items-center gap-1">
+                        <i class="fa-solid fa-photo-film"></i> ສື່ປະກອບ
+                    </div>
+                    ${embedHtml}
+                    <span class="text-[10px] text-slate-500 block text-right mt-1.5">${getCurrentTime()}</span>
+                </div>`;
+
+            chatBox.appendChild(div);
+            scrollToBottomSmart();
+            setTimeout(() => div.querySelector('.new-message')?.classList.remove('new-message'), 1600);
+            announce('AI ສົ່ງສື່ປະກອບ');
+        }
 
         // ===== PUSH USER MESSAGE =====
         async function pushUserMessageToFirebase(text, type = 'text', extra = {}) {
@@ -752,7 +809,7 @@
             } catch (e) {console.warn('pushUserMessage failed', e);}
         }
 
-        // ===== FAQ LOAD =====
+        // ===== FAQ LOAD (พร้อม mediaUrl) =====
         const faqsRef = ref(db, 'faqs');
         onValue(faqsRef, (snapshot) => {
             try {
@@ -764,27 +821,34 @@
                         const q = d.question || d.q || '';
                         const a = d.answer || d.a || '';
                         if (q && a) {
-                            const faq = {id: key, question: q, answer: a, isPinned: d.isPinned === true, category: d.category || 'ທົ່ວໄປ', usageCount: d.usageCount || 0};
+                            const faq = {
+                                id: key, question: q, answer: a,
+                                isPinned: d.isPinned === true,
+                                category: d.category || 'ທົ່ວໄປ',
+                                usageCount: d.usageCount || 0,
+                                mediaUrl: d.mediaUrl || '',     // ★ ใหม่
+                                mediaType: d.mediaType || '',   // ★ ใหม่
+                            };
                             allFAQs.push(faq);
                             if (faq.isPinned) visibleFAQs.push(faq);
                         }
                     });
                 }
                 if (allFAQs.length === 0) {
-                    allFAQs = DEFAULT_FAQS.map((f, i) => ({...f, id: 'default-' + i, category: 'ທົ່ວໄປ'}));
+                    allFAQs = DEFAULT_FAQS.map((f, i) => ({...f, id: 'default-' + i, category: 'ທົ່ວໄປ', mediaUrl: '', mediaType: ''}));
                     visibleFAQs = allFAQs.filter(f => f.isPinned === true);
                 }
                 visibleFAQs.sort((a, b) => (b.usageCount || 0) - (a.usageCount || 0));
                 updateHamburgerBadge(); renderSheetFAQs();
             } catch (e) {
                 console.error('FAQ parse error:', e);
-                allFAQs = DEFAULT_FAQS.map((f, i) => ({...f, id: 'default-' + i, category: 'ທົ່ວໄປ'}));
+                allFAQs = DEFAULT_FAQS.map((f, i) => ({...f, id: 'default-' + i, category: 'ທົ່ວໄປ', mediaUrl: '', mediaType: ''}));
                 visibleFAQs = allFAQs.filter(f => f.isPinned === true);
                 updateHamburgerBadge(); renderSheetFAQs();
             }
         }, (err) => {
             console.warn("Firebase FAQ failed:", err);
-            allFAQs = DEFAULT_FAQS.map((f, i) => ({...f, id: 'default-' + i, category: 'ທົ່ວໄປ'}));
+            allFAQs = DEFAULT_FAQS.map((f, i) => ({...f, id: 'default-' + i, category: 'ທົ່ວໄປ', mediaUrl: '', mediaType: ''}));
             visibleFAQs = allFAQs.filter(f => f.isPinned === true);
             updateHamburgerBadge(); renderSheetFAQs();
         });
@@ -840,12 +904,18 @@
             }
             countEl.innerText = currentSheetSearch ? `ພົບ ${filtered.length} / ${visibleFAQs.length} ຄຳຖາມ` : `${visibleFAQs.length} ຄຳຖາມ`;
             container.innerHTML = filtered.map((faq, idx) => {
-                window.__faqCache[faq.id] = {question: faq.question, answer: faq.answer};
+                window.__faqCache[faq.id] = {
+                    question: faq.question,
+                    answer: faq.answer,
+                    mediaUrl: faq.mediaUrl || '',       // ★ ใหม่
+                    mediaType: faq.mediaType || '',     // ★ ใหม่
+                };
+                const hasMedia = faq.mediaUrl ? '<i class="fa-solid fa-photo-film text-emerald-400 ml-1 text-[9px]"></i>' : '';
                 return `
                     <button onclick="handleSelectFAQFromSheet('${faq.id}')" class="faq-item-sheet w-full text-left bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 hover:border-amber-500/40 rounded-xl p-2.5 sm:p-3 flex items-start gap-2 sm:gap-3 group transition">
                         <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-500/20 border border-amber-500/40 flex items-center justify-center text-[10px] font-bold text-amber-300 shrink-0 mt-0.5">${idx + 1}</span>
                         <div class="flex-1 min-w-0">
-                            <p class="text-xs sm:text-sm font-medium text-slate-100 leading-snug group-hover:text-amber-200 transition-colors">${escapeHtml(faq.question)}</p>
+                            <p class="text-xs sm:text-sm font-medium text-slate-100 leading-snug group-hover:text-amber-200 transition-colors">${escapeHtml(faq.question)}${hasMedia}</p>
                             ${faq.category ? `<span class="inline-block mt-1 text-[9px] text-slate-500 bg-slate-800/60 px-1.5 py-0.5 rounded border border-slate-700/60"><i class="fa-solid fa-tag mr-1"></i>${escapeHtml(faq.category)}</span>` : ''}
                         </div>
                         <i class="fa-solid fa-chevron-right text-slate-600 group-hover:text-amber-400 group-hover:translate-x-1 transition-all shrink-0 text-xs mt-1.5"></i>
@@ -873,17 +943,31 @@
             if (!faq) return;
             handleSelectFAQ(faq.question, faq.answer, faq.id);
         };
+
+        // ★★★ อัปเดต: handleSelectFAQ รองรับ media bubble ★★★
         window.handleSelectFAQ = function (question, answer, faqId) {
             if (isProcessing) return;
             deactivateFeedbackPrompt(); if (!checkRateLimit()) return;
             haptic('light'); playSound('send'); appendUserMessage(question); showTypingIndicator();
             pushUserMessageToFirebase(question, 'faq');
             if (faqId) incrementUsage(faqId);
+
+            // ★ ดึง media จาก FAQ
+            const faq = allFAQs.find(f => f.id === faqId) || window.__faqCache[faqId];
+            const mediaUrl = faq?.mediaUrl || '';
+            const mediaType = faq?.mediaType || '';
+
             setTimeout(async () => {
                 removeTypingIndicator(); playSound('receive'); haptic('success');
                 const processedAnswer = autoLinkify(answer);
                 const fullHtml = processedAnswer + '<div class="mt-2 pt-2 border-t border-slate-700/50 text-cyan-300 text-[10px] sm:text-xs"><i class="fa-regular fa-circle-question mr-1"></i> ມີຫຍັງໃຫ້ຂ້ອຍຊ່ວຍເພີ່ມເຕີມບໍ?</div>';
                 if (ENABLE_STREAMING && processedAnswer.length < 500) await typeMessage(fullHtml); else appendAIMessage(fullHtml);
+
+                // ★★★ แสดง media เป็น bubble แยก ★★★
+                if (mediaUrl && window.MediaEmbed && window.MediaEmbed.isDomainAllowed(mediaUrl)) {
+                    appendMediaBubble(mediaUrl, mediaType);
+                }
+
                 appendQuickReplies(['ລາຄາເທົ່າໃດ?', 'ໃຊ້ເວລາດົນບໍ?', 'ມີປະກັນບໍ?']);
                 announce('AI ຕອບກັບແລ້ວ');
             }, 400);
@@ -1190,7 +1274,6 @@
             isProcessing = true;
             const lowerText = typedText.toLowerCase();
 
-            // Farewell
             const farewellRegex = /^(ບໍ່ມີ|ບໍ່ມີແລ້ວ|ບໍ່ມີຫຍັງ|ພໍແລ້ວ|ຈົບແລ້ວ|ບໍ່|ຂອບໃຈ|ຂອບຄຸນ|thank you|thanks|thank)$/i;
             const isFarewell = farewellRegex.test(typedText.trim()) || (lowerText.includes('ຂອບໃຈ') && !isQuestion(lowerText) && lowerText.length < 30);
 
@@ -1240,6 +1323,13 @@
                     const formattedAnswer = autoLinkify(aiResult.bestMatch.answer);
                     const fullHtml = `<div class="mb-2 text-cyan-300 font-semibold text-xs flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-400"></i> ຄຳຕອບ:</div><div class="text-slate-200">${formattedAnswer}</div>${followUpHTML}`;
                     if (ENABLE_STREAMING && formattedAnswer.length < 500) await typeMessage(fullHtml); else appendAIMessage(fullHtml);
+
+                    // ★★★ แสดง media ของ FAQ ที่ match (ถ้ามี) ★★★
+                    const matchedFaq = aiResult.bestMatch;
+                    if (matchedFaq?.mediaUrl && window.MediaEmbed && window.MediaEmbed.isDomainAllowed(matchedFaq.mediaUrl)) {
+                        appendMediaBubble(matchedFaq.mediaUrl, matchedFaq.mediaType);
+                    }
+
                     incrementUsage(aiResult.bestMatch.id);
                     appendQuickReplies(['ລາຄາເທົ່າໃດ?', 'ໃຊ້ເວລາດົນບໍ?', 'ມີປະກັນບໍ?']);
                     isProcessing = false;
@@ -1258,8 +1348,9 @@
                         await logUnansweredQuery(typedText, aiResult, emotion);
                         let html = `<div class="text-amber-300 mb-3 flex items-start gap-2"><i class="fa-solid fa-circle-info mt-1 text-sm"></i><div><p class="font-bold text-sm">ເອໄອພົບຫົວຂໍ້ໃກ້ຄຽງ</p><p class="text-xs text-slate-400 mt-0.5">ທ່ານໝາຍເຖິງຄຳຖາມເຫຼົ່ານີ້ບໍ?</p></div></div><div class="space-y-2">`;
                         aiResult.topSuggestions.forEach((sugg, index) => {
-                            window.__faqCache[sugg.id] = {question: sugg.question, answer: sugg.answer};
-                            html += `<button class="suggestion-btn w-full text-left bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 rounded-xl p-3 flex items-center justify-between group transition" onclick="handleSelectFAQById('${sugg.id}')"><div class="flex items-center gap-2 overflow-hidden pr-2"><span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-[10px] shrink-0 font-bold">${index + 1}</span><span class="text-xs font-medium text-slate-200 truncate group-hover:text-amber-300 transition-colors">${escapeHtml(sugg.question)}</span></div><i class="fa-solid fa-chevron-right text-slate-500 text-xs group-hover:translate-x-1 group-hover:text-amber-400 transition-all shrink-0"></i></button>`;
+                            window.__faqCache[sugg.id] = {question: sugg.question, answer: sugg.answer, mediaUrl: sugg.mediaUrl || '', mediaType: sugg.mediaType || ''};
+                            const hasMedia = sugg.mediaUrl ? ' <i class="fa-solid fa-photo-film text-emerald-400 text-[10px]"></i>' : '';
+                            html += `<button class="suggestion-btn w-full text-left bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 rounded-xl p-3 flex items-center justify-between group transition" onclick="handleSelectFAQById('${sugg.id}')"><div class="flex items-center gap-2 overflow-hidden pr-2"><span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-[10px] shrink-0 font-bold">${index + 1}</span><span class="text-xs font-medium text-slate-200 truncate group-hover:text-amber-300 transition-colors">${escapeHtml(sugg.question)}${hasMedia}</span></div><i class="fa-solid fa-chevron-right text-slate-500 text-xs group-hover:translate-x-1 group-hover:text-amber-400 transition-all shrink-0"></i></button>`;
                         });
                         html += `</div>`; appendAIMessage(html);
                     }
@@ -1289,7 +1380,7 @@
             }
         }
 
-        // ===== TYPE MESSAGE (ใช้ requestAnimationFrame — ลื่นกว่า) =====
+        // ===== TYPE MESSAGE =====
         async function typeMessage(htmlContent) {
             const chatBox = document.getElementById('chat-box');
             const div = document.createElement('div');
@@ -1300,7 +1391,6 @@
             const tempDiv = document.createElement('div'); tempDiv.innerHTML = htmlContent;
             const plainText = tempDiv.textContent || '';
 
-            // chunk ทีละ 3 ตัว → ใช้ rAF → ลื่นกว่า setTimeout
             const CHUNK = 3;
             let i = 0;
             await new Promise((resolve) => {
@@ -1342,11 +1432,10 @@
         }
         function removeTypingIndicator() {document.getElementById('typing-indicator')?.remove();}
 
-        // ===== RESET SESSION (ลบ Firebase จริง) =====
+        // ===== RESET SESSION =====
         window.resetSession = async function () {
             if (!confirm('ລ້າງຂໍ້ຄວາມທັງໝົດ ແລະ ເລີ່ມແຊັດໃໝ່?\n(ປະຫວັດໃນ Firebase ຈະຖືກລຶບດ້ວຍ)')) return;
             try {
-                // ลบ messages ใน Firebase
                 await remove(ref(db, `sessions/${SESSION_ID}/messages`));
                 await update(ref(db, `sessions/${SESSION_ID}`), {
                     unreadByAdmin: 0, unreadByUser: 0, lastActive: Date.now(),
@@ -1369,7 +1458,6 @@
 
         // ===== START =====
         (async function start() {
-            // เช็ค flag reset จาก settings.html
             if (localStorage.getItem('fuji_reset_requested') === '1') {
                 localStorage.removeItem('fuji_reset_requested');
                 await resetSession();
@@ -1380,7 +1468,6 @@
 
             window.addEventListener('beforeunload', () => {
                 try {update(ref(db, `sessions/${SESSION_ID}`), {customerOnline: false});} catch (e) { }
-                // ★ แก้ memory leak: ยกเลิก listener
                 if (adminMsgRef) {try {off(adminMsgRef);} catch (e) { } }
                 if (adminHeartbeatTimer) clearInterval(adminHeartbeatTimer);
             });
